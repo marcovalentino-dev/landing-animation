@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Animated Landing — Keyframe Playground</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="card">
+      <h1>Keyframe & Particle Playground</h1>
+      <p class="lead">A single-file demo packed with keyframes, transitions, color grading and interactive particle effects. Click the buttons below to trigger unique animations. Everything in English — accessible and playful.</p>
+
+      <div class="btn-grid">
+        <button class="action" id="btnFloat" aria-label="Float effect">Float Hero</button>
+        <button class="action" id="btnHue" aria-label="Hue rotate background">Shift Colors</button>
+        <button class="action" id="btnGlitch" aria-label="Glitch text">Glitch Text</button>
+        <button class="action" id="btnBurst" aria-label="Particle burst">Particle Burst</button>
+        <button class="action" id="btnProgress" aria-label="Fill progress bars">Fill Progress</button>
+        <button class="action" id="btnDomParticles" aria-label="DOM particles">DOM Confetti</button>
+      </div>
+
+      <div class="cta">
+        <div class="pill">Pure HTML · CSS · JS</div>
+        <div class="pill" id="status">Status: Idle</div>
+      </div>
+
+      <div class="bars" style="margin-top:18px">
+        <div class="bar"><i id="bar1"></i></div>
+        <div class="bar"><i id="bar2"></i></div>
+        <div class="bar"><i id="bar3"></i></div>
+      </div>
+
+      <small style="color:var(--muted);display:block;margin-top:12px">Tip: click multiple buttons to layer effects. Resize window to see responsive behavior.</small>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="spotlight"></div>
+      <div class="corner-badge">Landing • Demo</div>
+
+      <div class="hero" id="hero">
+        <h2 class="reveal-text" id="heroTitle"><span class="clip">Welcome to the Keyframe Playground</span></h2>
+        <p id="heroSubtitle">Beautiful transitions, layered color grading and real interactive particle systems. Press the buttons to play.</p>
+      </div>
+
+      <div class="particle-burst" id="burst"></div>
+
+      <!-- full-canvas particle layer -->
+      <canvas id="particleCanvas" style="position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none"></canvas>
+    </div>
+
+  </div>
+
+  <!-- MODAL (single shared) -->
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-card" id="modalCard" role="document">
+      <button id="modalClose" class="modal-close" aria-label="Close">×</button>
+      <div class="modal-icon" id="modalIcon">★</div>
+      <h3 class="modal-title" id="modalTitle">Title</h3>
+      <p class="modal-text" id="modalText">Details</p>
+      <div class="modal-extra" id="modalExtra"></div>
+    </div>
+  </div>
+<script src="script.js"></script>
+</body>
+</html>
